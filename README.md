@@ -30,8 +30,8 @@ then `./deploy.sh`. Token permissions + custom-domain setup: `operations/secrets
 ## Status
 
 Public at [out-of-context.dev](https://out-of-context.dev). The current event is
-Demoilta #3 on 18 November 2026, held jointly with Vibe Coding Finland at
-Kisko Labs with registration on Meetup; the next one, #4, is on 16 December 2026.
+Demoilta #4 on 13 January 2027 at Vilhonkatu 4 B 18, Helsinki; registration
+opens soon on Meetup. The next one, #5, is on 17 February 2027.
 
 ## License
 

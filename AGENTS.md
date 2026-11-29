@@ -51,21 +51,35 @@ that they agree, and nothing renders the page in a test; look at it in
 
 ## Where the event facts live
 
-The event number, date, time, venue, seat count, and Lu.ma URL are literal
-strings in several places with no shared source:
+The event number, date, time, venue, seat count, and registration URL are
+literal strings in several places with no shared source:
 
 - `templates/demota.html`: the next evening in the form's "Ilta"/"Evening"
-  choices.
+  choices, and the share image version query in its meta.
 - `templates/index.html`: the `<title>` and the Open Graph and Twitter meta
-  in its `meta` block, then the FI block and the EN block (hero eyebrow, headline and
-  sign-up button, the seats cell of the facts row, and the registration box).
-- `tools/og-image/generate.py` and `tools/og-image/luma_cover.py`, which
-  render the share card `static/og-image.png` and the Lu.ma cover.
+  in its `meta` block, then the FI block and the EN block (hero eyebrow,
+  headline and lead paragraph, the "Seuraava"/"Next" line under the buttons,
+  the seats and "Seuraavat"/"Next ones" cells of the facts row, and the
+  registration box).
+- `tools/og-image/generate.py`, which renders the share card
+  `static/og-image.png`. `tools/og-image/luma_cover.py` renders a Lu.ma cover,
+  which only matters while an evening is registered on Lu.ma.
 - `README.md`'s status line and the "Current event" section below.
+
+The registration URL has exactly one home per language: the primary button in
+the registration box (`<section id="ilmoittautuminen">` in the FI block,
+`<section id="registration">` in the EN block). The hero's primary button is
+an in-page link to that section, so it never needs a URL of its own. While no
+registration page exists, the box button is an `<a aria-disabled="true">`
+without `href`, which `base.html` greys out like a disabled button. To open
+registration, give each of the two buttons `href="<event URL>"`, drop
+`aria-disabled`, and change its label to "Ilmoittaudu Meetupissa" /
+"Register on Meetup"; the paragraph beside it that says the link is coming
+changes with it.
 
 When the event changes, all of these move together. The images are the
 easiest to forget because nothing compares them with the page;
-`tools/og-image/AGENTS.md` covers rendering them and the font trap, and the
+`tools/og-image/AGENTS.md` covers rendering them and the font trap, and a
 Lu.ma cover has to be uploaded to Lu.ma by hand, which an agent cannot do. The
 page also states the recurrence rule, "joka kuun se keskiviikko joka osuu
 päiville 12.–18.", so a new date should satisfy it or the rule text has to
@@ -73,26 +87,25 @@ change with it. Social platforms cache link previews per URL: the origin
 serves the latest card, but a link shared earlier shows the old one until it
 is re-scraped (Facebook's Sharing Debugger) or shared with a changed query
 string such as `/?v=2`. LinkedIn also caches the image by its own URL, so the
-`og:image` and `twitter:image` URLs carry a version query (`og-image.png?v=3`)
-that is bumped whenever the card changes.
+`og:image` and `twitter:image` URLs in both templates carry a version query
+(`og-image.png?v=5`) that is bumped whenever the card changes.
 
 ## Current event
 
-The site went public on 2026-08-04. It now promotes **Demoilta #3** on
-Wednesday 18 November 2026, a joint evening with Vibe Coding Finland: doors at
-17:00, programme at 17:30, Kisko Labs, Panimokatu 2A, 00580 Helsinki, free,
-about 75 seats, registration on Meetup at
-`https://www.meetup.com/vibe-coding-finland/events/317367448/`. The earlier
-Lu.ma page `https://luma.com/qgu2394i` is no longer linked; its registrants
-were asked to register again on Meetup. The share card and the Lu.ma cover were
-re-rendered with the Kisko Labs venue line; `luma_cover.py 4 16.12.2026` still
-renders #4 at Vilhonkatu. The "Seuraavat" cell
-already names **Demoilta #4** on Wednesday 16 December 2026, whose Lu.ma page
-is `https://luma.com/2gh6fn1p`; when #4 becomes the current event, that cell
-moves on too. The page is indexable,
-`hei@out-of-context.dev` forwards to Jari, and `www` redirects to the apex.
-Other documents in this repo treat this section as the statement of what the
-site currently promotes, so it changes together with the event.
+The site went public on 2026-08-04. It now promotes **Demoilta #4** on
+Wednesday 13 January 2027 at 17:00, Vilhonkatu 4 B 18, 4th floor, 00100
+Helsinki, free, about 30 seats. The December evening (16 December 2026) was
+cancelled, so the number stays #4 and the hero says December is skipped; its
+Lu.ma page `https://luma.com/2gh6fn1p` is no longer linked anywhere.
+Registration moves to Meetup from this evening on, but the Meetup event does
+not exist yet, so the page says registration opens soon on Meetup and the
+registration button is disabled (see above for how to switch it on). The
+share card shows #4 with the Vilhonkatu venue line. The "Seuraava" line and
+the "Seuraavat" cell name **Demoilta #5** on Wednesday 17 February 2027,
+without a link. The page is indexable, `hei@out-of-context.dev` forwards to
+Jari, and `www` redirects to the apex. Other documents in this repo treat this
+section as the statement of what the site currently promotes, so it changes
+together with the event.
 
 ## Design
 
